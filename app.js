@@ -10,6 +10,8 @@
     who: { label: 'WHO: תנועה ומשחק בכל יום ↗', href: 'https://www.who.int/news-room/detail/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more' },
     tummy: { label: 'AAP: זמן בטן בטוח ↗', href: 'https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/back-to-sleep-tummy-to-play.aspx' },
     tummyReach: { label: 'HSE: זמן בטן והושטת יד עם התפתחות היכולת ↗', href: 'https://www2.hse.ie/babies-children/parenting-advice/caring-for-a-new-baby/tummy-time/' },
+    clothPlay: { label: 'אגודת רופאי הילדים הקנדית: משחקי בד בגיל 3–6 חודשים ↗', href: 'https://caringforkids.cps.ca/handouts/pregnancy-and-babies/playtime_with_your_baby' },
+    clothTouch: { label: 'NHS: דוגמאות למגע בבד ולמעקב אחריו ↗', href: 'https://www.wchc.nhs.uk/resources/ages-and-stages-asq-activities/' },
     reading: { label: 'AAP: קריאה, שיחה ומשחק בכל יום ↗', href: 'https://www.healthychildren.org/English/ages-stages/baby/Pages/The-Secret-to-a-Smarter-Baby.aspx' }
   };
   const icons = {
@@ -142,6 +144,7 @@
   }
 
   function renderLibrary() {
+    document.querySelectorAll('[data-activity-count]').forEach(element => { element.textContent = activities.length; });
     const query = planner.normalizeSearch($('search').value);
     const words = query.split(' ').filter(Boolean);
     const matching = activities.filter(activity =>

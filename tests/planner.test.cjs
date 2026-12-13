@@ -125,8 +125,8 @@ test('a fully selected library does not create duplicates or loop during a shuff
   }
   const next = planner.reshuffle(plan, activities);
   const ids = planner.planIds(next, activities);
-  assert.equal(ids.length, 29);
-  assert.equal(new Set(ids).size, 29);
+  assert.equal(ids.length, activities.length);
+  assert.equal(new Set(ids).size, activities.length);
 });
 
 test('Hebrew search preserves letters, strips niqqud and handles punctuation', () => {

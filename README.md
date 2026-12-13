@@ -61,3 +61,13 @@ as a separate daily requirement. Instructions and examples reviewed December 13,
 - [HSE: tummy-time progression and reaching as strength develops](https://www2.hse.ie/babies-children/parenting-advice/caring-for-a-new-baby/tummy-time/)
 - [Pathways: Front Reach activity example](https://pathways.org/activities/front-reach)
 - [Pathways: tummy-time abilities around five months, with a video](https://pathways.org/videos/tummy-time-abilities-at-5-months)
+
+Soft-cloth play is an optional sensory activity in the library and suggestion
+pool. It includes gentle body contact, slow visual tracking, brief cheek contact
+with an adult-held cloth, and peekaboo with the adult's face. The instructions
+keep the baby's eyes, nose and mouth clear and require close supervision.
+Examples reviewed December 13, 2026:
+
+- [Canadian Paediatric Society: fabric and scarf play for ages 3–6 months](https://caringforkids.cps.ca/handouts/pregnancy-and-babies/playtime_with_your_baby)
+- [Wirral NHS: soft-cloth touch and scarf-tracking examples, in the 4–8 month section](https://www.wchc.nhs.uk/resources/ages-and-stages-asq-activities/)
+- [Boston Children's Museum: infant scarf-play examples](https://resourcehub.bostonchildrensmuseum.org/resources/infant-playtime-with-scarves)
