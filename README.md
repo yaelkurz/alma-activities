@@ -38,9 +38,16 @@ rollover, and Hebrew search.
 
 ## Deploy
 
-Publish the repository root. Keep index.html, styles.css, activities.js,
-planner.js, and app.js together. The asset paths also work under a project
-subdirectory.
+Live site: [Alma activities](https://yaelkurz.github.io/alma-activities/).
+
+GitHub Pages publishes the root of the `main` branch. Push changes to `main`
+and GitHub automatically updates the site; deployment can take a few minutes.
+No npm install, build command, or running development server is needed for hosting.
+
+Repository settings: **Settings → Pages → Deploy from a branch → main → / (root)**.
+The `.nojekyll` file tells GitHub Pages to serve the static files directly.
+Keep index.html, styles.css, activities.js, planner.js, and app.js together;
+their relative asset paths work under `/alma-activities/`.
 
 ## Daily guidance
 
