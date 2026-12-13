@@ -2,10 +2,13 @@
 
 A Hebrew, right-to-left activity guide for babies aged 3–6 months.
 
-The home screen creates a plan with four daily habits and three varied suggestions.
-Daily habits stay in every plan. Shuffling preserves completed activities and manual
-selections. The plan and progress persist for the device's local calendar day;
-favorites persist across days and use the original site's storage key.
+The home screen keeps four daily habits and draws one optional activity at a time.
+Mark the suggestion done, or draw another if it does not suit the moment. Drawing
+again preserves completed activities in a collapsible history and keeps manual
+selections. Completed activities are not drawn again that day. The plan and progress
+persist for the device's local calendar day; favorites persist across days and use
+the original site's storage key. Existing saved plans migrate to one suggestion
+without losing completion records.
 
 The library supports category, text, favorites, and equipment filters. Every
 activity has detailed instructions, and the original guide remains available.
@@ -18,8 +21,8 @@ Start the development server:
 
 Open http://localhost:5173. Saving an HTML, CSS, JavaScript, or other site asset
 automatically refreshes the browser. Your daily plan and favorites stay saved.
-The refresh connection is added only by the development server; deployed files
-keep their original content security policy.
+The refresh connection is added only by the development server. Offline caching
+is disabled on localhost so saved changes appear immediately.
 
 You can also use npm start. To choose another port:
 
@@ -32,9 +35,10 @@ You can still open index.html directly when automatic refresh is not needed.
 
     npm test
 
-The tests cover fixed daily habits, varied and unique suggestions, replacing
-activities, preserving selections and completion, invalid saved data, local-date
-rollover, and Hebrew search.
+The tests cover fixed daily habits, drawing one activity, skipping and completing
+suggestions, saved-plan migration, preserving selections and completion, exhausted
+suggestions, invalid saved data, local-date rollover, Hebrew search, mobile install
+assets, offline loading, and updating cached files after a deployment.
 
 ## Deploy
 
@@ -46,8 +50,27 @@ No npm install, build command, or running development server is needed for hosti
 
 Repository settings: **Settings → Pages → Deploy from a branch → main → / (root)**.
 The `.nojekyll` file tells GitHub Pages to serve the static files directly.
-Keep index.html, styles.css, activities.js, planner.js, and app.js together;
+Keep the HTML, CSS, JavaScript, manifest, and `icons/` directory together;
 their relative asset paths work under `/alma-activities/`.
+
+## Install on a phone
+
+Open the live site on the phone and tap **הוספה למסך הבית** for instructions
+or a native installation prompt when supported.
+
+- **iPhone:** in Safari, tap Share → Add to Home Screen. Enable Open as Web App
+  if shown, then tap Add.
+- **Android:** in Chrome, open the menu → Install app / Add to Home screen.
+
+Open the app once while online. Activities and the daily planner are cached for
+offline use; source links and videos still need internet. Progress stays in that
+browser/app on that device and does not sync between devices. The app uses a
+standalone window, touch controls, and safe-area padding for phone screens.
+
+The service worker checks the network first so future deployments are picked up
+on the next online load, falling back to saved files when offline. The sprout app
+icons match the site's existing mark; regenerate them with
+`python3 scripts/generate-icons.py` (no extra Python packages needed).
 
 ## Daily guidance
 

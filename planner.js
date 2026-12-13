@@ -1,8 +1,8 @@
 /* Pure planning functions, shared by the browser and the tests. */
 (function (root) {
   'use strict';
-  const VERSION = 1;
-  const EXTRA_COUNT = 3;
+  const VERSION = 2;
+  const EXTRA_COUNT = 1;
 
   function localDate(date = new Date()) {
     return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
@@ -13,7 +13,7 @@
   }
 
   function planIds(plan, activities) {
-    return [...new Set([...dailyIds(activities), ...plan.extraIds, ...plan.manualIds])];
+    return [...new Set([...dailyIds(activities), ...plan.extraIds, ...plan.manualIds, ...plan.completedIds])];
   }
 
   function shuffled(items, random = Math.random) {
@@ -49,7 +49,7 @@
   }
 
   function restorePlan(raw, date, activities, random = Math.random) {
-    if (!raw || raw.version !== VERSION || raw.date !== date ||
+    if (!raw || ![1, VERSION].includes(raw.version) || raw.date !== date ||
         !Array.isArray(raw.extraIds) || !Array.isArray(raw.manualIds) || !Array.isArray(raw.completedIds)) {
       return createPlan(date, activities, random);
     }
@@ -57,36 +57,26 @@
     const unique = ids => [...new Set(ids.filter(id => typeof id === 'string' && valid.has(id)))];
     const extraIds = unique(raw.extraIds).filter(id => !valid.get(id).daily && !valid.get(id).guided).slice(0, EXTRA_COUNT);
     const manualIds = unique(raw.manualIds).filter(id => !valid.get(id).daily && !extraIds.includes(id));
-    const plan = { version: VERSION, date, extraIds, manualIds, completedIds: [] };
-    const selected = new Set(planIds(plan, activities));
-    plan.completedIds = unique(raw.completedIds).filter(id => selected.has(id));
-    return plan;
+    // Older plans had three suggestions. Keep one and retain every valid completion.
+    const previousSelection = new Set([...dailyIds(activities), ...unique(raw.extraIds), ...unique(raw.manualIds)]);
+    const completedIds = unique(raw.completedIds).filter(id => raw.version !== 1 || previousSelection.has(id));
+    return { version: VERSION, date, extraIds, manualIds, completedIds };
   }
 
   function reshuffle(plan, activities, random = Math.random) {
-    const kept = plan.extraIds.filter(id => plan.completedIds.includes(id));
-    const represented = activities.filter(activity => kept.includes(activity.id)).map(activity => activity.category);
     return {
       ...plan,
-      extraIds: [...kept, ...pickExtras(activities, Math.max(0, EXTRA_COUNT - kept.length), {
-        excluded: [...kept, ...plan.manualIds],
+      extraIds: pickExtras(activities, EXTRA_COUNT, {
+        excluded: [...plan.completedIds, ...plan.manualIds],
         previous: plan.extraIds,
-        represented,
         random
-      })]
+      })
     };
   }
 
   function replaceExtra(plan, id, activities, random = Math.random) {
-    if (!plan.extraIds.includes(id) || plan.completedIds.includes(id)) return plan;
-    const remaining = plan.extraIds.filter(value => value !== id);
-    const replacement = pickExtras(activities, 1, {
-      excluded: [...remaining, ...plan.manualIds, id],
-      represented: activities.filter(activity => remaining.includes(activity.id)).map(activity => activity.category),
-      random
-    });
-    if (!replacement.length) return plan;
-    return { ...plan, extraIds: plan.extraIds.map(value => value === id ? replacement[0] : value) };
+    if (!plan.extraIds.includes(id)) return plan;
+    return reshuffle(plan, activities, random);
   }
 
   function toggleSelected(plan, id, activities) {

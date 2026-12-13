@@ -3,6 +3,7 @@
   const activities = window.AlmaActivities;
   const planner = window.AlmaPlanner;
   const byId = new Map(activities.map(activity => [activity.id, activity]));
+  // Keep the original key so existing daily progress is migrated by restorePlan.
   const PLAN_KEY = 'alma-activities-plan-v1';
   const FAVORITES_KEY = 'baby-activities-favorites-v1';
   const categories = { movement: 'תנועה וגוף', language: 'שפה וספרים', music: 'מוזיקה וקצב', sensory: 'חושים וקשר' };
@@ -107,8 +108,9 @@
       activity.readiness ? '<span class="card-tag context">לפי היכולת</span>' : ''
     ].join('');
     let option = '';
-    if (context === 'extra' && !done) {
-      option = actionButton('replace', activity, '↻ רעיון אחר במקום', '', context, 'aria-label="' + escape('החלפת הפעילות: ' + activity.title) + '"');
+    if (context === 'extra') {
+      option = actionButton('replace', activity, done ? '↻ הגרילו פעילות נוספת' : '↻ לא עכשיו — הגרילו פעילות אחרת',
+        'draw-button', context);
     } else if (context === 'manual') {
       option = actionButton('select', activity, 'הסרה מהתוכנית', '', context, 'aria-label="' + escape('הסרה מהתוכנית: ' + activity.title) + '"');
     }
@@ -131,9 +133,16 @@
     const dailyOrder = ['activity-06', 'activity-29', 'activity-12', 'activity-11'];
     $('daily-grid').innerHTML = dailyOrder.map(id => card(byId.get(id), 'daily')).join('');
     $('extras-grid').innerHTML = plan.extraIds.map(id => card(byId.get(id), 'extra')).join('');
+    const finished = plan.completedIds.filter(id => !byId.get(id).daily &&
+      !plan.extraIds.includes(id) && !plan.manualIds.includes(id));
+    $('completed-grid').innerHTML = finished.map(id => card(byId.get(id), 'completed')).join('');
+    $('completed-section').hidden = !finished.length;
+    $('completed-count').textContent = finished.length;
     $('manual-grid').innerHTML = plan.manualIds.map(id => card(byId.get(id), 'manual')).join('');
     $('manual-section').hidden = !plan.manualIds.length;
     $('extras-empty').hidden = !!plan.extraIds.length;
+    $('shuffle-label').textContent = plan.extraIds.some(id => !plan.completedIds.includes(id)) ?
+      'הגרילו פעילות אחרת' : 'הגרילו לי פעילות';
     const ids = planner.planIds(plan, activities);
     const done = ids.filter(id => plan.completedIds.includes(id)).length;
     $('plan-count').textContent = ids.length;
@@ -188,6 +197,21 @@
   function savePlan() {
     writeStored(PLAN_KEY, plan);
     renderAll();
+  }
+
+  function drawActivity() {
+    ensureToday();
+    const previous = plan.extraIds[0];
+    plan = planner.reshuffle(plan, activities);
+    savePlan();
+    const id = plan.extraIds[0];
+    const heading = id ? $('extra-' + id + '-title') : $('extras-title');
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    $('random-section').scrollIntoView({ block: 'nearest' });
+    announce(!id ? 'כל הרעיונות כבר סומנו או נוספו לתוכנית. אפשר לבחור פעילות מהספרייה.' :
+      id === previous ? 'זה הרעיון האחרון שעדיין זמין. אפשר גם לבחור מהספרייה.' :
+      'הפעילות שעלתה בהגרלה: ' + byId.get(id).title);
   }
 
   function renderDialogActions() {
@@ -289,7 +313,7 @@
       renderLibrary();
       return;
     }
-    const { action, id, context } = button.dataset;
+    const { action, id } = button.dataset;
     if (!action || !byId.has(id)) return;
     if (action === 'details') { openDetails(id, button); return; }
     if (action === 'favorite') {
@@ -303,28 +327,17 @@
     if (action === 'complete') {
       plan = planner.toggleComplete(plan, id, activities);
       savePlan();
+      announce(plan.completedIds.includes(id) ? 'סומן שעשיתם היום: ' + byId.get(id).title : 'הסימון בוטל.');
     } else if (action === 'select') {
       const wasSelected = planner.planIds(plan, activities).includes(id);
       plan = planner.toggleSelected(plan, id, activities);
       savePlan();
       announce(wasSelected ? 'הפעילות הוסרה מהתוכנית להיום.' : 'הפעילות נוספה לתוכנית להיום.');
     } else if (action === 'replace') {
-      const previous = plan.extraIds.indexOf(id);
-      plan = planner.replaceExtra(plan, id, activities);
-      savePlan();
-      restoreFocus({ action: 'replace', id: plan.extraIds[previous], context });
-      announce('רעיון חדש מחכה לכם. ההרגלים היומיומיים נשארו.');
+      if (plan.extraIds.includes(id)) drawActivity();
     }
   });
-  $('shuffle').addEventListener('click', () => {
-    ensureToday();
-    const previous = plan.extraIds.join(',');
-    plan = planner.reshuffle(plan, activities);
-    savePlan();
-    announce(previous === plan.extraIds.join(',') ?
-      'כל הרעיונות כבר סומנו. אפשר לבחור עוד פעילויות מהספרייה.' :
-      'רעיונות חדשים להיום. ההרגלים, הסימונים והבחירות שלכם נשמרו.');
-  });
+  $('shuffle').addEventListener('click', drawActivity);
   $('search').addEventListener('input', renderLibrary);
   $('no-equipment').addEventListener('change', renderLibrary);
   $('clear-search').addEventListener('click', () => { $('search').value = ''; renderLibrary(); $('search').focus(); });

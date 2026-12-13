@@ -16,6 +16,7 @@ const types = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -79,9 +80,8 @@ const server = http.createServer(async (request, response) => {
   try {
     let body = await readFile(absolute);
     if (path.extname(filename) === '.html') {
-      // Allow the refresh connection only in the served development copy.
+      // Add the refresh connection only to the served development copy.
       body = body.toString()
-        .replace("connect-src 'none'", "connect-src 'self'")
         .replace('</body>', '<script src="/__dev/client.js" defer></script></body>');
     }
     response.writeHead(200, { 'Content-Type': types[path.extname(filename)] });

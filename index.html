@@ -2,18 +2,24 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#285448">
-  <meta name="description" content="רעיונות קטנים למשחק משותף בגיל 3–6 חודשים. בוחרים פעילות, מגרילים רעיונות להיום ושומרים מקום להרגלים היומיומיים.">
+  <meta name="description" content="רעיונות קטנים למשחק משותף בגיל 3–6 חודשים. מגרילים פעילות אחת, מסמנים שעשינו או מגרילים שוב, ושומרים מקום להרגלים היומיומיים.">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; font-src 'none'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Alma">
   <title>מה נשחק היום? | לגדול דרך משחק</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23285448'/%3E%3Cpath d='M32 47V25M32 35C13 36 16 14 16 14s21-2 16 21M32 29C47 30 49 14 49 14S31 12 32 29' fill='none' stroke='%23f5edcf' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <script defer src="./activities.js"></script>
   <script defer src="./planner.js"></script>
   <script defer src="./app.js"></script>
+  <script defer src="./pwa.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">דילוג לתוכן</a>
@@ -28,6 +34,7 @@
       <div><p class="eyebrow"><span class="little-dot"></span> בקצב שלה, בנחת שלכם</p>
         <h1 id="page-title">מה נשחק היום?</h1>
         <p class="hero-copy">קצת תנועה, סיפור וחיוך. רעיונות פשוטים לזמן שלכם יחד,<br class="desktop-break"> בלי לחפש בכל פעם מחדש.</p>
+        <div class="app-tools"><button id="install-app" class="text-button" type="button" aria-haspopup="dialog">＋ הוספה למסך הבית</button><span id="offline-status" class="offline-status" role="status" hidden></span></div>
       </div>
       <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 200 160" fill="none">
         <path d="M37 120c-14-29-5-69 26-84 34-16 76-8 93 21 20 34 7 73-26 84-37 13-79 6-93-21Z" fill="#e5e9d9"/>
@@ -40,7 +47,7 @@
       </svg></div>
     </section>
     <nav class="view-nav" aria-label="תצוגת פעילויות">
-      <button type="button" class="view-button" data-view="today" aria-controls="today-panel" aria-pressed="true">התוכנית להיום <span id="plan-count" class="nav-count">7</span></button>
+      <button type="button" class="view-button" data-view="today" aria-controls="today-panel" aria-pressed="true">התוכנית להיום <span id="plan-count" class="nav-count">5</span></button>
       <button type="button" class="view-button" data-view="library" aria-controls="library-panel" aria-pressed="false">כל הפעילויות <span class="nav-count" data-activity-count>30</span></button>
       <button type="button" class="view-button" data-view="guide" aria-controls="guide-panel" aria-pressed="false">המדריך והמקורות</button>
     </nav>
@@ -48,18 +55,21 @@
     <p id="storage-note" class="notice" hidden>הדפדפן לא מאפשר לשמור כרגע. אפשר להשתמש בתוכנית, אך הבחירות עלולות להתאפס בסגירת הדף.</p>
     <section id="today-panel" class="view-panel" aria-labelledby="today-title">
       <div class="plan-toolbar">
-        <div><p id="today-date" class="eyebrow"></p><h2 id="today-title">יום חדש, רעיונות קטנים</h2><p class="muted">ארבעה הרגלים שנשארים, ועוד שלושה רעיונות לגיוון.</p></div>
-        <div class="plan-actions"><button id="shuffle" class="button primary" type="button"><span aria-hidden="true">↻</span> הגרילו לי רעיונות להיום</button><button id="print-plan" class="text-button" type="button">הדפסת התוכנית</button></div>
+        <div><p id="today-date" class="eyebrow"></p><h2 id="today-title">יום חדש, רעיונות קטנים</h2><p class="muted">ארבעה הרגלים שנשארים, ופעילות אחת בכל הגרלה.</p></div>
+        <div class="plan-actions"><button id="shuffle" class="button primary" type="button"><span aria-hidden="true">↻</span> <span id="shuffle-label">הגרילו לי פעילות</span></button><button id="print-plan" class="text-button" type="button">הדפסת התוכנית</button></div>
       </div>
-      <div class="progress-strip"><div><span class="progress-symbol" aria-hidden="true">✓</span><span id="progress-label">עוד יום של זמן יחד</span></div><progress id="day-progress" value="0" max="7" aria-label="פעילויות שסומנו היום"></progress><span class="progress-caption">גם כמה רגעים נעימים נחשבים.</span></div>
+      <div class="progress-strip"><div><span class="progress-symbol" aria-hidden="true">✓</span><span id="progress-label">עוד יום של זמן יחד</span></div><progress id="day-progress" value="0" max="5" aria-label="פעילויות שסומנו היום"></progress><span class="progress-caption">גם כמה רגעים נעימים נחשבים.</span></div>
+      <section id="random-section" class="random-section" aria-labelledby="extras-title">
+        <div class="section-heading extras-heading"><div><p class="eyebrow">מה מתאים עכשיו?</p><h2 id="extras-title">פעילות אחת בכל פעם</h2></div><button class="text-button" type="button" data-view="library">לבחירה מתוך כל הפעילויות ←</button></div>
+        <p class="section-intro">עשיתם? סמנו ״עשינו היום״. לא מתאים עכשיו? הגרילו פעילות אחרת. כל מה שכבר עשיתם נשמר להיום.</p>
+        <div id="extras-grid" class="activity-grid random-grid"></div>
+        <p id="extras-empty" class="empty-state" hidden>אין כרגע רעיון חדש להגרלה. הפעילויות כבר סומנו או נוספו לתוכנית. אפשר לחזור לפעילות שאהבתם או לבחור מהספרייה.</p>
+      </section>
       <div class="section-heading"><div><p class="eyebrow">הבסיס של כל יום</p><h2>ארבעה דברים שכדאי לשלב</h2></div><span class="soft-badge"><span aria-hidden="true">✦</span> תמיד בתוכנית</span></div>
       <p class="section-intro">הרגלים יומיומיים לפי AAP ו־WHO, לאורך חלונות הערות ובהתאם לנוחות. <button class="inline-button" type="button" data-view="guide" data-guide="sources">על ההמלצות והמקורות ←</button></p>
       <div id="daily-grid" class="activity-grid daily-grid"></div>
       <p class="daily-reminder">זמן בטן: לתינוקות שעדיין אינם ניידים, ההמלצה היא לפחות 30 דקות מצטברות ביום, במקטעים קצרים ובהשגחה צמודה. מתקדמים לפי הנוחות וההנחיה האישית; לשינה משכיבים על הגב. <a href="https://www.who.int/news-room/detail/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more" target="_blank" rel="noopener noreferrer">מקור: WHO ↗</a></p>
-      <div class="section-heading extras-heading"><div><p class="eyebrow">קצת גיוון, אם מתחשק</p><h2>עוד רעיונות להיום</h2></div><button class="text-button" type="button" data-view="library">לבחירה מתוך כל הפעילויות ←</button></div>
-      <p class="section-intro">ההגרלה מחליפה רק רעיונות שעדיין לא סימנתם. הפעילויות שבחרתם בעצמכם נשארות.</p>
-      <div id="extras-grid" class="activity-grid extras-grid"></div>
-      <p id="extras-empty" class="empty-state" hidden>התוכנית נשארה עם ההרגלים היומיומיים. אפשר להגריל רעיונות או לבחור מהספרייה.</p>
+      <details id="completed-section" class="completed-section" hidden><summary>עוד פעילויות שכבר עשינו היום <span id="completed-count" class="nav-count">0</span></summary><div id="completed-grid" class="activity-grid extras-grid"></div></details>
       <div id="manual-section" hidden><div class="section-heading"><h2>בחרתם להוסיף</h2><span class="muted">הבחירות שלכם להיום</span></div><div id="manual-grid" class="activity-grid extras-grid"></div></div>
       <div class="gentle-note"><span aria-hidden="true">☀</span><p><strong>זו הזמנה למשחק, לא רשימת חובה.</strong> עוצרים כשיש רעב, עייפות או חוסר עניין. הסימון ״עשינו היום״ עוזר לזכור רגעים משותפים; אפשר לחזור לאותה פעילות בהמשך.</p></div>
     </section>
@@ -125,5 +135,15 @@
     <div id="dialog-actions" class="dialog-actions"></div>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="install-dialog" aria-labelledby="install-title">
+    <div class="dialog-top"><span class="soft-badge">Alma בטלפון שלכם</span><button id="close-install" class="icon-button" type="button" aria-label="סגירת הוראות ההתקנה" autofocus>×</button></div>
+    <h2 id="install-title">רגע של משחק, בלחיצה</h2>
+    <p class="muted">הוסיפו למסך הבית כדי לפתוח כמו אפליקציה. אחרי הטעינה הראשונה אפשר להשתמש בפעילויות גם בלי אינטרנט. ההתקדמות נשמרת במכשיר הזה.</p>
+    <h3 class="dialog-subtitle">באייפון</h3>
+    <ol class="install-steps"><li>פתחו את האתר ב־Safari ולחצו על שיתוף.</li><li>בחרו ״הוסף למסך הבית״. אם מופיעה האפשרות ״פתח כיישום אינטרנט״, הפעילו אותה.</li><li>לחצו ״הוסף״ ופתחו את Alma ממסך הבית.</li></ol>
+    <h3 class="dialog-subtitle">באנדרואיד</h3>
+    <ol class="install-steps"><li>פתחו את האתר ב־Chrome.</li><li>בתפריט ⋮ בחרו ״התקנת אפליקציה״ או ״הוספה למסך הבית״ ואשרו.</li></ol>
+    <p class="fine">התקינו ופתחו פעם אחת כשיש חיבור לאינטרנט. קישורי המקורות והסרטונים דורשים אינטרנט.</p>
+  </dialog>
 </body>
 </html>
