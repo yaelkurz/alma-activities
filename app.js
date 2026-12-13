@@ -9,6 +9,7 @@
   const sources = {
     who: { label: 'WHO: תנועה ומשחק בכל יום ↗', href: 'https://www.who.int/news-room/detail/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more' },
     tummy: { label: 'AAP: זמן בטן בטוח ↗', href: 'https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/back-to-sleep-tummy-to-play.aspx' },
+    tummyReach: { label: 'HSE: זמן בטן והושטת יד עם התפתחות היכולת ↗', href: 'https://www2.hse.ie/babies-children/parenting-advice/caring-for-a-new-baby/tummy-time/' },
     reading: { label: 'AAP: קריאה, שיחה ומשחק בכל יום ↗', href: 'https://www.healthychildren.org/English/ages-stages/baby/Pages/The-Secret-to-a-Smarter-Baby.aspx' }
   };
   const icons = {

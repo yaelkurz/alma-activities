@@ -53,3 +53,11 @@ personal treatment plan or a requirement to complete a particular game.
 
 Sources reviewed December 12, 2026. The site includes these source links and
 distinguishes daily habits from optional variety.
+
+The existing daily tummy-time card also includes an optional progression to
+independently reaching for a nearby toy. It is offered as ability develops, not
+as a separate daily requirement. Instructions and examples reviewed December 13, 2026:
+
+- [HSE: tummy-time progression and reaching as strength develops](https://www2.hse.ie/babies-children/parenting-advice/caring-for-a-new-baby/tummy-time/)
+- [Pathways: Front Reach activity example](https://pathways.org/activities/front-reach)
+- [Pathways: tummy-time abilities around five months, with a video](https://pathways.org/videos/tummy-time-abilities-at-5-months)
