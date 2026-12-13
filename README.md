@@ -12,15 +12,25 @@ activity has detailed instructions, and the original guide remains available.
 
 ## Run locally
 
-Open index.html in a browser, or serve the repository:
+Start the development server:
 
-    python3 -m http.server 8000
+    npm run dev
 
-No dependencies, build process, or external assets are required.
+Open http://localhost:5173. Saving an HTML, CSS, JavaScript, or other site asset
+automatically refreshes the browser. Your daily plan and favorites stay saved.
+The refresh connection is added only by the development server; deployed files
+keep their original content security policy.
+
+You can also use npm start. To choose another port:
+
+    npm run dev -- --port 3000
+
+Node.js 20 or newer is required. No npm install or build step is needed.
+You can still open index.html directly when automatic refresh is not needed.
 
 ## Check
 
-    node --test tests/*.test.cjs
+    npm test
 
 The tests cover fixed daily habits, varied and unique suggestions, replacing
 activities, preserving selections and completion, invalid saved data, local-date

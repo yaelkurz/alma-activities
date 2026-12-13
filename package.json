@@ -1,0 +1,14 @@
+{
+  "name": "alma-activities",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A daily activity guide for babies aged 3–6 months.",
+  "scripts": {
+    "dev": "node scripts/dev-server.cjs",
+    "start": "node scripts/dev-server.cjs",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
