@@ -91,23 +91,32 @@
       '<circle class="art-dot" cx="33" cy="94" r="2"/></svg></div>';
   }
 
+  function sidePreferenceLabel(activity) {
+    if (!activity.sideContext) return '';
+    return activity.guided ? 'תרגול להעדפת צד' : 'כולל התאמה להעדפת צד';
+  }
+
   function card(activity, context, animate = false) {
     const isDeck = context === 'deck';
+    const sideLabel = sidePreferenceLabel(activity);
     const tags = [
       '<span class="card-tag">' + (activity.equipmentFree ? 'בלי ציוד מיוחד' : 'עם צעצוע או אביזר') + '</span>',
-      activity.guided ? '<span class="card-tag context">לפי הנחיה אישית</span>' : '',
+      activity.guided ? '<span class="card-tag context">לפי הנחיה מקצועית</span>' : '',
       activity.readiness ? '<span class="card-tag context">לפי היכולת</span>' : ''
     ].join('');
     return '<article id="' + context + '-' + activity.id + '" class="activity-card category-' + activity.category +
       (isDeck ? ' deck-card' : ' pinned-card') + (animate ? ' card-enter' : '') +
       '" aria-labelledby="' + context + '-' + activity.id + '-title"' +
       (isDeck ? ' tabindex="0" aria-describedby="swipe-help"' : '') + '>' +
-      '<div class="card-top"><span class="category-label"><span class="category-dot"></span>' +
-      categories[activity.category] + '</span>' + pinButton(activity, context) + '</div>' +
+      '<div class="card-top"><div class="card-labels"><span class="category-label"><span class="category-dot"></span>' +
+      categories[activity.category] + '</span>' +
+      (sideLabel ? '<span class="side-badge">' + sideLabel + '</span>' : '') +
+      '</div>' + pinButton(activity, context) + '</div>' +
       (isDeck ? illustration(activity) + '<span class="swipe-stamp" aria-hidden="true">לרעיון הבא</span>' : '') +
       '<div class="card-copy"><h2 id="' + context + '-' + activity.id + '-title" tabindex="-1">' + escape(activity.title) +
       '</h2><p class="card-description">' + escape(activity.summary) + '</p><div class="card-tags">' + tags + '</div>' +
-      (activity.sideContext ? '<p class="side-hint">משחק לשני הצדדים · ראו את הנחיות ההתאמה</p>' : '') + '</div>' +
+      (activity.sideContext ? '<p class="side-hint">' + (activity.guided ?
+        'תרגול מותאם להעדפת צד, לפי הנחיה מקצועית.' : 'פעילות כללית עם התאמה להעדפת צד.') + '</p>' : '') + '</div>' +
       '<div class="card-actions">' + actionButton('details', activity, 'איך משחקים? ←', 'details-button', context,
         'aria-haspopup="dialog" aria-label="' + escape('איך משחקים: ' + activity.title) + '"') +
       doneButton(activity, context) + '</div></article>';
@@ -174,6 +183,8 @@
     $('dialog-title').textContent = activity.title;
     $('dialog-goal').textContent = activity.goal;
     $('dialog-category').textContent = categories[activity.category];
+    $('dialog-side-label').textContent = sidePreferenceLabel(activity);
+    $('dialog-side-label').hidden = !activity.sideContext;
     $('dialog-side-note').hidden = !activity.sideContext;
     $('dialog-readiness').hidden = !activity.readiness;
     $('dialog-steps').innerHTML = activity.steps.map(step => '<li>' + escape(step) + '</li>').join('');

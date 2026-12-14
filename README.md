@@ -15,6 +15,11 @@ Nothing is mandatory or automatically pinned. Former daily activities are ordina
 cards in the deck. Each card still has instructions, sources, relevant context,
 and an optional “done today” toggle. Completion never limits browsing or pinning.
 
+Activities specifically focused on side preference carry a prominent
+“תרגול להעדפת צד” badge. General activities with a side-preference adaptation
+carry “כולל התאמה להעדפת צד”. Both labels appear on the activity card,
+pinned cards, and the details dialog; the existing guidance notes remain available.
+
 ## Run locally
 
 Start the development server:

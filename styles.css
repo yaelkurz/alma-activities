@@ -45,6 +45,8 @@ h1 { font-size:37px; line-height:1.2; letter-spacing:-1.4px; margin:0 0 8px; }
 .category-music { --accent:#82709d; --wash:#ede7f2; }
 .category-sensory { --accent:#ac7a61; --wash:#f6e5d9; }
 .card-top { display:flex; justify-content:space-between; align-items:center; gap:14px; min-height:44px; }
+.card-labels { display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-width:0; }
+.side-badge { display:inline-block; border:1px solid #dfc99e; background:#f5e9cf; color:#75552b; border-radius:7px; padding:3px 8px; font-size:11px; font-weight:700; line-height:1.5; }
 .category-label { display:inline-flex; align-items:center; gap:7px; color:var(--accent,var(--green)); font-size:12px; font-weight:700; }
 .category-dot { width:7px; height:7px; background:var(--accent); border-radius:50%; }
 .pin-button,.icon-button { display:inline-grid; place-items:center; flex-shrink:0; min-height:46px; min-width:46px; padding:10px; border:1px solid var(--line); border-radius:50%; background:var(--paper); color:var(--muted); }
