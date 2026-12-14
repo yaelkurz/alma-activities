@@ -128,12 +128,12 @@ test('failed HTTP responses do not overwrite the offline copy and unrelated requ
 
 test('cache cleanup leaves other apps on the same GitHub Pages origin untouched', async () => {
   const app = worker();
-  await app.caches.open('alma-activities:' + scope + ':v2');
+  await app.caches.open('alma-activities:' + scope + ':v3');
   await app.caches.open('other-app');
   await app.install();
   await app.activate();
   const names = await app.caches.keys();
   assert.ok(names.includes('other-app'));
-  assert.ok(!names.includes('alma-activities:' + scope + ':v2'));
-  assert.ok(names.includes('alma-activities:' + scope + ':v3'));
+  assert.ok(!names.includes('alma-activities:' + scope + ':v3'));
+  assert.ok(names.includes('alma-activities:' + scope + ':v4'));
 });

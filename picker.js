@@ -74,9 +74,11 @@
     return { ...done, ids: done.ids.includes(id) ? done.ids.filter(value => value !== id) : [...done.ids, id] };
   }
 
-  function swipeDirection(dx, dy, width) {
-    const threshold = Math.max(45, Math.min(100, width * .22));
-    return Math.abs(dx) >= threshold && Math.abs(dx) > Math.abs(dy) * 1.25 ? Math.sign(dx) : 0;
+  function swipeDirection(dx, dy, width, elapsed = Infinity) {
+    const distance = Math.abs(dx);
+    const threshold = Math.max(40, Math.min(80, width * .18));
+    const flick = distance >= 28 && distance / Math.max(1, elapsed) >= .45;
+    return (distance >= threshold || flick) && distance > Math.abs(dy) * 1.1 ? Math.sign(dx) : 0;
   }
 
   const api = { VERSION, validIds, createDeck, currentId, restoreDeck, nextDeck, restorePins,

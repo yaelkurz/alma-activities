@@ -10,7 +10,7 @@ const source = fs.readFileSync(path.join(__dirname, '../app.js'), 'utf8');
 // Exercise the actual app listeners with the event order used by touch browsers.
 // A lostpointercapture from a child bubbles through the card stack when ownership
 // moves to the stack; it does not mean the stack itself lost the user's gesture.
-function app() {
+function app({ touchEvents = false } = {}) {
   const nodes = new Map();
   const stored = new Map();
   let document;
@@ -24,11 +24,17 @@ function app() {
       classList: { add: (...values) => values.forEach(value => classes.add(value)),
         remove: (...values) => values.forEach(value => classes.delete(value)), contains: value => classes.has(value) },
       style: { transform: '', setProperty(key, value) { this[key] = value; } },
-      addEventListener(type, callback) {
+      addEventListener(type, callback, options) {
         if (!listeners.has(type)) listeners.set(type, []);
-        listeners.get(type).push(callback);
+        listeners.get(type).push({ callback, options });
       },
-      emit(type, event) { for (const callback of listeners.get(type) || []) callback(event); },
+      emit(type, event) {
+        for (const { callback, options } of listeners.get(type) || []) {
+          event.passive = options?.passive ?? ['touchstart', 'touchmove'].includes(type);
+          callback(event);
+        }
+        delete event.passive;
+      },
       setAttribute(name, value) { this[name] = value; },
       setPointerCapture(pointer) { captures.add(pointer); },
       hasPointerCapture(pointer) { return captures.has(pointer); },
@@ -56,7 +62,8 @@ function app() {
   };
   vm.runInNewContext(source, {
     document,
-    window: { AlmaActivities: activities, AlmaPicker: picker, addEventListener() {} },
+    window: { AlmaActivities: activities, AlmaPicker: picker, addEventListener() {},
+      ...(touchEvents ? { ontouchstart: null } : {}) },
     localStorage: { getItem: key => stored.get(key) || null, setItem: (key, value) => stored.set(key, value) },
     location: { hash: '' }, history: { pushState() {}, replaceState() {} },
     setInterval() {}, setTimeout() {}, clearTimeout() {}
@@ -71,11 +78,16 @@ function app() {
   const send = (type, values = {}) => {
     const event = { target: child, pointerId: 1, pointerType: 'touch', isPrimary: true, button: 0,
       clientX: 150, clientY: 150, cancelable: true, defaultPrevented: false,
-      preventDefault() { this.defaultPrevented = true; }, ...values };
+      preventDefault() { if (!this.passive) this.defaultPrevented = true; }, ...values };
     stage.emit(type, event);
     return event;
   };
-  return { send, stage, card, child, pin,
+  const touch = (type, { x = 150, y = 150, id = 7, ...values } = {}) => {
+    const point = { identifier: id, clientX: x, clientY: y };
+    return send(type, { touches: ['touchend', 'touchcancel'].includes(type) ? [] : [point],
+      changedTouches: [point], ...values });
+  };
+  return { send, touch, stage, card, child, pin,
     current: () => picker.currentId(JSON.parse(stored.get('alma-activities-deck-v1'))) };
 }
 
@@ -144,4 +156,69 @@ test('swiping starts outside interactive controls and mouse dragging still advan
   page.send('pointermove', { pointerType: 'mouse', clientX: 290 });
   page.send('pointerup', { pointerType: 'mouse', target: page.stage, clientX: 290 });
   assert.notEqual(page.current(), before);
+});
+
+test('native phone touches advance in both directions even if the parallel pointer stream is canceled', () => {
+  for (const direction of [-1, 1]) {
+    const page = app({ touchEvents: true });
+    const before = page.current();
+    page.send('pointerdown');
+    page.touch('touchstart');
+    const move = page.touch('touchmove', { x: 150 + direction * 35 });
+    assert.equal(move.defaultPrevented, true, 'horizontal touch movement must be non-passive');
+    assert.notEqual(page.card.style.transform, '', 'the card follows the finger');
+    page.send('pointercancel', { target: page.stage });
+    page.send('lostpointercapture', { target: page.stage });
+    page.touch('touchmove', { x: 150 + direction * 100 });
+    page.touch('touchend', { x: 150 + direction * 100 });
+    assert.notEqual(page.current(), before);
+    const after = page.current();
+    page.send('pointerup', { target: page.stage, clientX: 280 });
+    page.send('pointerdown', { pointerType: 'mouse' });
+    page.send('pointermove', { pointerType: 'mouse', clientX: 280 });
+    page.send('pointerup', { pointerType: 'mouse', clientX: 280 });
+    assert.equal(page.current(), after, 'compatibility events must not skip another card');
+  }
+});
+
+test('quick phone flicks use touchend coordinates even without a delivered touchmove', () => {
+  const page = app({ touchEvents: true });
+  const before = page.current();
+  page.touch('touchstart');
+  const end = page.touch('touchend', { x: 240 });
+  assert.notEqual(page.current(), before);
+  assert.equal(end.defaultPrevented, true, 'do not synthesize a click after the swipe');
+});
+
+test('native phone scrolling, taps, and pin taps retain their normal behavior', () => {
+  const page = app({ touchEvents: true });
+  const before = page.current();
+  page.touch('touchstart');
+  const move = page.touch('touchmove', { x: 156, y: 230 });
+  page.touch('touchend', { x: 156, y: 270 });
+  assert.equal(move.defaultPrevented, false, 'vertical scrolling remains native');
+  assert.equal(page.current(), before);
+  page.touch('touchstart');
+  assert.equal(page.touch('touchend', { x: 155 }).defaultPrevented, false);
+  page.touch('touchstart', { target: page.pin });
+  assert.equal(page.touch('touchend', { target: page.pin }).defaultPrevented, false);
+  assert.equal(page.current(), before);
+});
+
+test('pinching or a canceled native touch never advances the activity', () => {
+  const page = app({ touchEvents: true });
+  const before = page.current();
+  page.touch('touchstart');
+  page.touch('touchmove', { x: 180 });
+  const pinch = page.touch('touchmove', { touches: [
+    { identifier: 7, clientX: 180, clientY: 150 }, { identifier: 8, clientX: 250, clientY: 150 }
+  ] });
+  assert.equal(pinch.defaultPrevented, false);
+  page.touch('touchend', { x: 290 });
+  assert.equal(page.current(), before);
+  page.touch('touchstart');
+  page.touch('touchmove', { x: 185 });
+  page.touch('touchcancel');
+  page.touch('touchend', { x: 290 });
+  assert.equal(page.current(), before);
 });

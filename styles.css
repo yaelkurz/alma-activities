@@ -36,7 +36,7 @@ main { max-width:1000px; margin:auto; padding:0 28px 16px; }
 h1 { font-size:37px; line-height:1.2; letter-spacing:-1.4px; margin:0 0 8px; }
 .page-heading>p:last-child { margin:0; color:var(--muted); font-size:14px; }
 .deck-shell { width:min(100%,460px); margin:auto; }
-.card-stack { position:relative; isolation:isolate; margin-bottom:21px; }
+.card-stack { position:relative; isolation:isolate; margin-bottom:21px; touch-action:pan-y pinch-zoom; }
 .card-stack::before,.card-stack::after { content:""; position:absolute; border-radius:27px; border:1px solid #dce2d4; background:#e9eee0; pointer-events:none; z-index:-1; }
 .card-stack::before { inset:18px 18px -13px; transform:rotate(-2deg); }
 .card-stack::after { inset:9px 8px -7px; background:#f2f4ea; transform:rotate(1.1deg); }
@@ -73,7 +73,7 @@ h1 { font-size:37px; line-height:1.2; letter-spacing:-1.4px; margin:0 0 8px; }
 .done-button svg path { opacity:0; }
 .done-button[aria-pressed=true] { background:var(--sage); color:var(--green); border-color:#b8c9af; }
 .done-button[aria-pressed=true] svg path { opacity:1; }
-.deck-card { touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none; transition:transform .18s ease-out; }
+.deck-card { touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; transition:transform .18s ease-out; }
 .deck-card.is-dragging { transition:none; cursor:grabbing; }
 .swipe-stamp { position:absolute; top:83px; left:25px; border:2px solid var(--green); border-radius:9px; color:var(--green); font-size:16px; font-weight:700; padding:5px 11px; transform:rotate(-12deg); opacity:var(--swipe-opacity,0); background:#fffefae8; pointer-events:none; }
 .card-enter { animation:card-in .22s ease-out; }

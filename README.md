@@ -38,8 +38,8 @@ You can still open index.html directly when automatic refresh is not needed.
     npm test
 
 The tests cover full random cycles, unrestricted pinning, saved-state migration,
-reloads and catalog changes, optional completion, swipe thresholds and touch-event
-capture transfers, mobile install
+reloads and catalog changes, optional completion, swipe thresholds, native phone
+touches, canceled pointer streams, quick flicks, vertical scrolling, mobile install
 assets, offline loading, and updating cached files after a deployment.
 
 ## Deploy

@@ -123,3 +123,11 @@ test('horizontal swipes advance in either direction while taps and vertical scro
   assert.equal(picker.swipeDirection(80, 80, 340), 0);
   assert.equal(picker.swipeDirection(0, 190, 340), 0);
 });
+
+test('short deliberate flicks advance but small taps and slow short drags do not', () => {
+  assert.equal(picker.swipeDirection(35, 3, 340, 60), 1);
+  assert.equal(picker.swipeDirection(-35, 3, 340, 60), -1);
+  assert.equal(picker.swipeDirection(15, 2, 340, 10), 0);
+  assert.equal(picker.swipeDirection(35, 3, 340, 500), 0);
+  assert.equal(picker.swipeDirection(35, 70, 340, 60), 0);
+});
