@@ -238,12 +238,14 @@
   $('next-activity').addEventListener('click', advance);
 
   function resetGesture() {
-    if (gesture) {
-      gesture.card.classList.remove('is-dragging');
-      gesture.card.style.transform = '';
-      gesture.card.style.setProperty('--swipe-opacity', '0');
-    }
+    const previous = gesture;
     gesture = null;
+    if (previous) {
+      previous.card.classList.remove('is-dragging');
+      previous.card.style.transform = '';
+      previous.card.style.setProperty('--swipe-opacity', '0');
+      if (stage.hasPointerCapture(previous.pointer)) stage.releasePointerCapture(previous.pointer);
+    }
   }
   stage.addEventListener('pointerdown', event => {
     if (event.isPrimary === false || event.button !== 0 ||
@@ -252,6 +254,9 @@
     if (!card) return;
     gesture = { pointer: event.pointerId, x: event.clientX, y: event.clientY, card,
       width: card.getBoundingClientRect().width, dragging: false };
+    // Touch browsers implicitly capture the touched child. Own the pointer from
+    // the start so moving across card text or artwork doesn't transfer it mid-swipe.
+    stage.setPointerCapture(event.pointerId);
   });
   stage.addEventListener('pointermove', event => {
     if (!gesture || event.pointerId !== gesture.pointer) return;
@@ -261,7 +266,6 @@
       if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { resetGesture(); return; }
       if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
       gesture.dragging = true;
-      stage.setPointerCapture(event.pointerId);
       gesture.card.classList.remove('card-enter');
       gesture.card.classList.add('is-dragging');
     }
@@ -274,12 +278,17 @@
     const direction = gesture.dragging ? picker.swipeDirection(event.clientX - gesture.x, event.clientY - gesture.y, gesture.width) : 0;
     const dragged = gesture.dragging;
     resetGesture();
-    if (stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
     if (dragged) suppressClickUntil = Date.now() + 250;
     if (direction) advance();
   });
-  stage.addEventListener('pointercancel', resetGesture);
-  stage.addEventListener('lostpointercapture', resetGesture);
+  stage.addEventListener('pointercancel', event => {
+    if (event.pointerId === gesture?.pointer) resetGesture();
+  });
+  stage.addEventListener('lostpointercapture', event => {
+    // A descendant losing its implicit capture bubbles here during a handoff.
+    // Only losing this stack's capture for the active pointer cancels the swipe.
+    if (event.target === stage && event.pointerId === gesture?.pointer) resetGesture();
+  });
   stage.addEventListener('keydown', event => {
     if (event.target.closest('button, a, input')) return;
     if (['ArrowLeft', 'ArrowRight'].includes(event.key)) { event.preventDefault(); advance(); }
