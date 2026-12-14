@@ -1,9 +1,9 @@
 'use strict';
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = 'alma-activities:' + SCOPE + ':';
-const CACHE_NAME = CACHE_PREFIX + 'v1';
+const CACHE_NAME = CACHE_PREFIX + 'v2';
 const ASSETS = [
-  './', './index.html', './styles.css', './activities.js', './planner.js', './app.js', './pwa.js',
+  './', './index.html', './styles.css', './activities.js', './picker.js', './app.js', './pwa.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
 ].map(path => new URL(path, SCOPE).href);

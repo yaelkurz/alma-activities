@@ -92,7 +92,8 @@ test('after first visit the page and every local script, stylesheet and install 
   const home = await app.request('./?from=home-screen', { mode: 'navigate' });
   assert.equal(home.status, 200);
   const html = await home.text();
-  assert.ok(html.includes('id="extras-grid"'));
+  assert.ok(html.includes('id="card-stack"'));
+  assert.ok(html.includes('id="pinned-panel"'));
   const assets = [...html.matchAll(/(?:src|href)="(\.\/[^\"]+)"/g)].map(match => match[1]);
   for (const asset of assets) {
     const response = await app.request(asset);
@@ -117,12 +118,12 @@ test('failed HTTP responses do not overwrite the offline copy and unrelated requ
   const app = worker();
   await app.install();
   app.setNetwork(async () => new Response('Temporarily unavailable', { status: 503 }));
-  assert.equal((await app.request('./planner.js')).status, 503);
+  assert.equal((await app.request('./picker.js')).status, 503);
   assert.equal(await app.request('https://www.healthychildren.org/'), null);
   assert.equal(await app.request('./app.js', { method: 'POST' }), null);
   assert.equal(await app.request('../another-project/'), null);
   app.setNetwork(async () => { throw Error('Offline'); });
-  assert.ok((await (await app.request('./planner.js')).text()).includes('AlmaPlanner'));
+  assert.ok((await (await app.request('./picker.js')).text()).includes('AlmaPicker'));
 });
 
 test('cache cleanup leaves other apps on the same GitHub Pages origin untouched', async () => {
@@ -134,5 +135,5 @@ test('cache cleanup leaves other apps on the same GitHub Pages origin untouched'
   const names = await app.caches.keys();
   assert.ok(names.includes('other-app'));
   assert.ok(!names.includes('alma-activities:' + scope + ':old'));
-  assert.ok(names.includes('alma-activities:' + scope + ':v1'));
+  assert.ok(names.includes('alma-activities:' + scope + ':v2'));
 });

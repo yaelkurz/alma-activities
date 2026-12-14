@@ -5,145 +5,74 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#285448">
-  <meta name="description" content="רעיונות קטנים למשחק משותף בגיל 3–6 חודשים. מגרילים פעילות אחת, מסמנים שעשינו או מגרילים שוב, ושומרים מקום להרגלים היומיומיים.">
+  <meta name="description" content="מחליקים בין רעיונות למשחק ומצמידים את הפעילויות שאוהבים. בקצב שלכם, בלי רשימות חובה.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; font-src 'none'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Alma">
-  <title>מה נשחק היום? | לגדול דרך משחק</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23285448'/%3E%3Cpath d='M32 47V25M32 35C13 36 16 14 16 14s21-2 16 21M32 29C47 30 49 14 49 14S31 12 32 29' fill='none' stroke='%23f5edcf' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>Alma | פעילויות קטנות, ביחד</title>
+  <link rel="icon" href="./icons/icon-192.png">
   <link rel="stylesheet" href="./styles.css">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <script defer src="./activities.js"></script>
-  <script defer src="./planner.js"></script>
+  <script defer src="./picker.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./pwa.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">דילוג לתוכן</a>
-  <header class="site-header"><div class="header-inner">
-    <a class="brand" href="#today" aria-label="לגדול דרך משחק — התוכנית להיום">
+  <header class="site-header">
+    <a class="brand" href="#activities" aria-label="Alma — פעילויות">
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 33V16m0 10C6 27 8 9 8 9s16-1 12 17m0-6C32 21 34 7 34 7S19 6 20 20"/></svg></span>
-      <span><strong>לגדול דרך משחק</strong><small>רגעים קטנים של גילוי, ביחד</small></span>
-    </a><span class="age-badge">לגיל <bdi>3–6</bdi> חודשים</span>
-  </div></header>
+      <span><strong>Alma</strong><small>רגעים קטנים, ביחד</small></span>
+    </a>
+    <div class="header-actions"><span class="age-badge"><bdi>3–6</bdi> חודשים</span><button id="install-app" class="install-button" type="button" aria-haspopup="dialog" aria-label="הוספה למסך הבית"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg><span>התקנה</span></button></div>
+  </header>
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="page-title">
-      <div><p class="eyebrow"><span class="little-dot"></span> בקצב שלה, בנחת שלכם</p>
-        <h1 id="page-title">מה נשחק היום?</h1>
-        <p class="hero-copy">קצת תנועה, סיפור וחיוך. רעיונות פשוטים לזמן שלכם יחד,<br class="desktop-break"> בלי לחפש בכל פעם מחדש.</p>
-        <div class="app-tools"><button id="install-app" class="text-button" type="button" aria-haspopup="dialog">＋ הוספה למסך הבית</button><span id="offline-status" class="offline-status" role="status" hidden></span></div>
-      </div>
-      <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 200 160" fill="none">
-        <path d="M37 120c-14-29-5-69 26-84 34-16 76-8 93 21 20 34 7 73-26 84-37 13-79 6-93-21Z" fill="#e5e9d9"/>
-        <circle cx="105" cy="76" r="33" fill="#eec780"/>
-        <path d="M93 79c0-3-1-5-3-5m28 5c0-3 1-5 3-5m-26 16c7 7 15 7 22 0" stroke="#5e573c" stroke-width="3" stroke-linecap="round"/>
-        <path d="m105 27 1-10m36 24 7-8m-76 8-8-7m85 41 12-1M57 75l-11-1" stroke="#d5ae63" stroke-width="3" stroke-linecap="round"/>
-        <path d="M139 144v-30m0 16c-17 0-18-18-18-18s20-1 18 18m0-8c17 1 20-17 20-17s-19-2-20 17" fill="#7a957e"/>
-        <path d="m45 131 9-16 18 10-9 16-18-10Z" fill="#ce947c"/>
-        <path d="m49 121 18 10M55 115l-10 16" stroke="#fff9ee" stroke-width="2"/>
-      </svg></div>
-    </section>
-    <nav class="view-nav" aria-label="תצוגת פעילויות">
-      <button type="button" class="view-button" data-view="today" aria-controls="today-panel" aria-pressed="true">התוכנית להיום <span id="plan-count" class="nav-count">5</span></button>
-      <button type="button" class="view-button" data-view="library" aria-controls="library-panel" aria-pressed="false">כל הפעילויות <span class="nav-count" data-activity-count>30</span></button>
-      <button type="button" class="view-button" data-view="guide" aria-controls="guide-panel" aria-pressed="false">המדריך והמקורות</button>
+    <nav class="view-nav" aria-label="עמודי האפליקציה">
+      <button type="button" class="view-button" data-view="activities" aria-controls="activities-panel" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="14" height="17" rx="3"/><path d="m4 17-2-12a2 2 0 0 1 2-2l10-1M10 10h6m-6 4h4"/></svg><span>פעילויות</span></button>
+      <button type="button" class="view-button" data-view="pinned" aria-controls="pinned-panel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l-1 7 4 4v2H5v-2l4-4-1-7Zm4 13v6"/></svg><span>פעילויות מוצמדות</span><span id="pin-count" class="nav-count" hidden>0</span></button>
     </nav>
-    <noscript><p class="notice">כדי להגריל פעילויות ולשמור את הבחירות, יש להפעיל JavaScript בדפדפן. המדריך הכללי מופיע בהמשך העמוד.</p></noscript>
-    <p id="storage-note" class="notice" hidden>הדפדפן לא מאפשר לשמור כרגע. אפשר להשתמש בתוכנית, אך הבחירות עלולות להתאפס בסגירת הדף.</p>
-    <section id="today-panel" class="view-panel" aria-labelledby="today-title">
-      <div class="plan-toolbar">
-        <div><p id="today-date" class="eyebrow"></p><h2 id="today-title">יום חדש, רעיונות קטנים</h2><p class="muted">ארבעה הרגלים שנשארים, ופעילות אחת בכל הגרלה.</p></div>
-        <div class="plan-actions"><button id="shuffle" class="button primary" type="button"><span aria-hidden="true">↻</span> <span id="shuffle-label">הגרילו לי פעילות</span></button><button id="print-plan" class="text-button" type="button">הדפסת התוכנית</button></div>
+    <noscript><p class="notice">יש להפעיל JavaScript כדי לדפדף בפעילויות ולשמור אותן.</p></noscript>
+    <p id="storage-note" class="notice" hidden>השמירה במכשיר לא זמינה כרגע. אפשר לדפדף, אבל הפעילויות המוצמדות עלולות להתאפס בסגירת הדף.</p>
+    <section id="activities-panel" class="view-panel" aria-labelledby="activities-title">
+      <div class="page-heading"><p class="eyebrow">לגלות משהו קטן</p><h1 id="activities-title">מה נשחק עכשיו?</h1><p>מחליקים לרעיון הבא. מצמידים את מה שאוהבים.</p></div>
+      <div class="deck-shell">
+        <div id="card-stack" class="card-stack"></div>
+        <p id="deck-empty" class="empty-state" hidden>אין כרגע פעילויות להצגה.</p>
+        <div class="deck-controls"><button id="next-activity" class="next-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>פעילות אחרת</button><p id="swipe-help" class="swipe-help">אפשר גם להחליק את הכרטיס לצדדים</p></div>
       </div>
-      <div class="progress-strip"><div><span class="progress-symbol" aria-hidden="true">✓</span><span id="progress-label">עוד יום של זמן יחד</span></div><progress id="day-progress" value="0" max="5" aria-label="פעילויות שסומנו היום"></progress><span class="progress-caption">גם כמה רגעים נעימים נחשבים.</span></div>
-      <section id="random-section" class="random-section" aria-labelledby="extras-title">
-        <div class="section-heading extras-heading"><div><p class="eyebrow">מה מתאים עכשיו?</p><h2 id="extras-title">פעילות אחת בכל פעם</h2></div><button class="text-button" type="button" data-view="library">לבחירה מתוך כל הפעילויות ←</button></div>
-        <p class="section-intro">עשיתם? סמנו ״עשינו היום״. לא מתאים עכשיו? הגרילו פעילות אחרת. כל מה שכבר עשיתם נשמר להיום.</p>
-        <div id="extras-grid" class="activity-grid random-grid"></div>
-        <p id="extras-empty" class="empty-state" hidden>אין כרגע רעיון חדש להגרלה. הפעילויות כבר סומנו או נוספו לתוכנית. אפשר לחזור לפעילות שאהבתם או לבחור מהספרייה.</p>
-      </section>
-      <div class="section-heading"><div><p class="eyebrow">הבסיס של כל יום</p><h2>ארבעה דברים שכדאי לשלב</h2></div><span class="soft-badge"><span aria-hidden="true">✦</span> תמיד בתוכנית</span></div>
-      <p class="section-intro">הרגלים יומיומיים לפי AAP ו־WHO, לאורך חלונות הערות ובהתאם לנוחות. <button class="inline-button" type="button" data-view="guide" data-guide="sources">על ההמלצות והמקורות ←</button></p>
-      <div id="daily-grid" class="activity-grid daily-grid"></div>
-      <p class="daily-reminder">זמן בטן: לתינוקות שעדיין אינם ניידים, ההמלצה היא לפחות 30 דקות מצטברות ביום, במקטעים קצרים ובהשגחה צמודה. מתקדמים לפי הנוחות וההנחיה האישית; לשינה משכיבים על הגב. <a href="https://www.who.int/news-room/detail/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more" target="_blank" rel="noopener noreferrer">מקור: WHO ↗</a></p>
-      <details id="completed-section" class="completed-section" hidden><summary>עוד פעילויות שכבר עשינו היום <span id="completed-count" class="nav-count">0</span></summary><div id="completed-grid" class="activity-grid extras-grid"></div></details>
-      <div id="manual-section" hidden><div class="section-heading"><h2>בחרתם להוסיף</h2><span class="muted">הבחירות שלכם להיום</span></div><div id="manual-grid" class="activity-grid extras-grid"></div></div>
-      <div class="gentle-note"><span aria-hidden="true">☀</span><p><strong>זו הזמנה למשחק, לא רשימת חובה.</strong> עוצרים כשיש רעב, עייפות או חוסר עניין. הסימון ״עשינו היום״ עוזר לזכור רגעים משותפים; אפשר לחזור לאותה פעילות בהמשך.</p></div>
+      <p class="gentle-note">בקצב שלה, בנחת שלכם. בוחרים רק מה שמתאים עכשיו.</p>
     </section>
-    <section id="library-panel" class="view-panel" aria-labelledby="library-title" hidden>
-      <div class="section-heading"><div><p class="eyebrow">בוחרים מה מתאים עכשיו</p><h2 id="library-title">רעיונות לזמן שלכם יחד</h2></div><span class="soft-badge"><span data-activity-count>30</span> פעילויות קטנות</span></div>
-      <div class="search-row"><div class="search-box"><span aria-hidden="true">⌕</span><label class="sr-only" for="search">חיפוש פעילות</label><input id="search" type="search" autocomplete="off" placeholder="חפשו פעילות, למשל ספר, שיר או רעשן"><button id="clear-search" type="button" aria-label="ניקוי החיפוש" hidden>×</button></div><button id="favorites-filter" class="filter-toggle" type="button" aria-pressed="false">♡ המועדפים שלי <span id="favorite-count">0</span></button></div>
-      <div class="filter-row"><div class="category-filters" aria-label="סינון לפי תחום">
-        <button type="button" class="filter-chip" data-category="all" aria-pressed="true">הכול</button>
-        <button type="button" class="filter-chip" data-category="movement" aria-pressed="false">תנועה וגוף</button>
-        <button type="button" class="filter-chip" data-category="language" aria-pressed="false">שפה וספרים</button>
-        <button type="button" class="filter-chip" data-category="music" aria-pressed="false">מוזיקה וקצב</button>
-        <button type="button" class="filter-chip" data-category="sensory" aria-pressed="false">חושים וקשר</button>
-      </div><label class="equipment-filter"><input id="no-equipment" type="checkbox"> בלי צעצועים או ציוד מיוחד</label></div>
-      <p id="results" class="results" role="status"></p>
-      <div id="library-grid" class="activity-grid library-grid"></div>
-      <div id="library-empty" class="empty-state" hidden><span aria-hidden="true">⌕</span><h3 id="empty-title">לא מצאנו פעילות מתאימה</h3><p id="empty-description">נסו מילה אחרת או הרחיבו את הסינון.</p><button id="reset-filters" class="button secondary" type="button">הצגת כל הפעילויות</button></div>
+    <section id="pinned-panel" class="view-panel" aria-labelledby="pinned-title" hidden>
+      <div class="page-heading"><p class="eyebrow">לשמור לרגע המתאים</p><h1 id="pinned-title">פעילויות מוצמדות</h1><p>כל הרעיונות שבחרתם, עד שתחליטו להסיר את הנעץ.</p></div>
+      <div id="pinned-grid" class="pinned-grid"></div>
+      <div id="pinned-empty" class="empty-state" hidden><span class="empty-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 7 4 4v2H5v-2l4-4-1-7Zm4 13v6"/></svg></span><h2>הרעיונות שלכם יופיעו כאן</h2><p>לחצו על הנעץ בראש כל פעילות כדי לשמור אותה.</p><button type="button" class="next-button" data-view="activities">לגלות פעילות</button></div>
     </section>
-    <section id="guide-panel" class="view-panel" aria-labelledby="guide-title">
-      <div class="section-heading"><div><p class="eyebrow">קצת רקע לזמן שלכם יחד</p><h2 id="guide-title">המדריך והמקורות</h2></div></div>
-      <p class="section-intro">התוכנית מיועדת למשחק בגיל 3–6 חודשים. אלה רעיונות כלליים; הנחיות אישיות מרופא הילדים או מפיזיותרפיסטית קודמות להצעות שבאתר.</p>
-      <details id="sources" class="guide-details" open><summary>למה ארבע הפעילויות האלה מופיעות בכל יום?</summary><div class="guide-content sources-content">
-        <p>אלה ארבע דרכים פשוטות לשלב המלצות כלליות על תנועה, שפה וקשר. ההמלצות מתייחסות להרגלים; אין צורך לבצע דווקא משחק מסוים או להשלים את כל הרעיונות הנוספים.</p>
-        <div class="source-grid">
-          <div><h3>זמן בטן ומשחק על הרצפה</h3><p>WHO ממליץ על פעילות מגוונת כמה פעמים ביום, במיוחד משחק על הרצפה. לתינוקות שעדיין אינם ניידים: לפחות 30 דקות מצטברות של זמן בטן ביום בזמן ערות. זמן הבטן יכול להיכלל במשחק הרצפה.</p><a href="https://www.who.int/news-room/detail/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more" target="_blank" rel="noopener noreferrer">המלצות WHO לפעילות בגיל הרך ↗</a></div>
-          <div><h3>זמן בטן בטוח ובהדרגה</h3><p>AAP מדגיש שזמן בטן נעשה בזמן ערות ובהשגחה צמודה. מתחילים במקטעים קצרים ומאריכים בהדרגה לפי הנוחות. לשינה משכיבים על הגב.</p><a href="https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/back-to-sleep-tummy-to-play.aspx" target="_blank" rel="noopener noreferrer">AAP: זמן בטן ומשחק בטוח ↗</a></div>
-          <div><h3>קריאה, דיבור ושירים</h3><p>AAP ממליץ לקרוא יחד בכל יום מלידה, ולשלב דיבור, שירים, משחק וקשר קרוב לאורך היום. אפשר לחזור לספר או לשיר אהוב, ולהסתפק בכמה רגעים לפי העניין.</p><a href="https://www.healthychildren.org/English/ages-stages/baby/Pages/The-Secret-to-a-Smarter-Baby.aspx" target="_blank" rel="noopener noreferrer">AAP: הרגלים יומיומיים מלידה ↗</a></div>
-        </div>
-        <p class="fine">מקורות נבדקו ב־12 בדצמבר 2026. רעיונות הגיוון הם הצעות למשחק, ואינם המלצה רפואית לבצע כל פעילות בכל יום. במצב רפואי או בקושי מתמשך, התאימו את הפעילות עם הצוות המטפל.</p>
-      </div></details>
-      <details id="guide-intro" class="guide-details"><summary>&#1502;&#1513;&#1495;&#1511; &#1500;&#1513;&#1504;&#1497; &#1492;&#1510;&#1491;&#1491;&#1497;&#1501;</summary><div class="guide-content"><div class="intro"><p><strong>משחק סימטרי והעדפת צד</strong> — מעודדים משחק ומבט לשני הכיוונים. אם תינוקת או תינוק מעדיפים להפנות את הראש ימינה, אפשר להציע יותר הזדמנויות למבט עצמאי שמאלה. בהעדפה לשמאל, מחליפים את הכיוונים בהנחיות.</p><p>הכיוונים מתייחסים תמיד לצדדי הגוף של התינוקת או התינוק, לא של מי שעומד מולם. ההמלצות הן כלליות; בהעדפה קבועה או בהגבלה בתנועת הצוואר פונים לרופא הילדים או לפיזיותרפיה התפתחותית.</p></div><div class="directions"><div><strong>הצד הפחות מועדף</strong><small>עוד הזדמנויות למשחק</small></div><div><strong>מרכז הגוף</strong><small>מפגש ידיים ומבט</small></div><div><strong>הצד המועדף</strong><small>ממשיכים לשחק גם כאן</small></div></div></div></details>
-<details id="guide-handling" class="guide-details"><summary>איך מרימים, משכיבים וממקמים את התינוקת</summary><div class="guide-content">
-
-<p class="lede">הרמה, הנחה ומיקום גוף נוחים לאורך היום. ההנחיות הכיווניות מתארות דוגמה של העדפת ימין בלבד.</p>
-<div class="routine handling-grid">
-<div><b>01 / הרמה דרך הצד</b><p>כשמרימים את התינוקת מהמשטח, מגלגלים אותה בעדינות אל הצד ומרימים משם, תוך תמיכה בגוף, באגן ובראש ובצוואר. מגוונים בין הצדדים.</p></div>
-<div><b>02 / השכבה דרך הצד</b><p>מניחים תחילה על הצד בתמיכה, ואז מגלגלים בעדינות את כל הגוף אל הגב. בזמן ערות אפשר לעודד מבט למרכז או לצד הפחות מועדף באמצעות פנים או צעצוע, בלי להחזיק את הראש בכוח.</p></div>
-<div><b>03 / תיקון מנח הגוף על הגב בזמן ערות</b><p>אם הגוף של התינוקת נוטה ימינה, תומכים בגו ובאגן וממקמים אותם בעדינות במרכז, כדי להפחית את ההטיה. לא מזיזים את הראש כדי לתקן את מנח הגוף. אם ההטיה נובעת מהצוואר עצמו או אם יש התנגדות, לא מנסים ליישר בכוח.</p></div>
-<div><b>04 / מנח הראש בזמן השינה</b><p>לשינה משכיבים תמיד על הגב, על משטח שטוח וקשיח וללא כריות, מקבעים או חפצים רופפים. אין צורך להעיר תינוקת ישנה או לשנות את מנח הראש במהלך הלילה. אם נדרשת התאמה בשל העדפת צד, מקבלים הדרכה אישית מאיש מקצוע.</p></div>
-</div>
-<p class="fine handling-note">מדריך כללי למשחק, לא תוכנית טיפול אישית. אם קיימת הטיית ראש קבועה, הגבלה בתנועה או הבדל מתמשך בין הצדדים, יש לפנות להערכה מקצועית.</p>
-</div></details>
-<details id="guide-baby-signs" class="guide-details"><summary>ה. שפת סימנים לתינוקות</summary><div class="guide-content"><p class="lede">כבר עכשיו אפשר להתחיל להציג סימנים לצד מילים. לא מצפים מהתינוקת לחקות אותם בגילה; בדרך כלל מתחילים לראות חיקוי מכוון בהמשך השנה הראשונה, והקצב משתנה בין תינוקות.</p><div class="sign-table"><table><thead><tr><th>המילה</th><th>מחווה קבועה לדוגמה</th><th>מתי להשתמש</th></tr></thead><tbody>
-<tr><td><b>אוכל / בקבוק</b></td><td>קירוב קצות האצבעות של יד אחת אל הפה.</td><td>לפני הבקבוק: ״עכשיו אוכל״.</td></tr>
-<tr><td><b>שינה</b></td><td>הנחת כפות הידיים זו על זו לצד הלחי, כמו כרית.</td><td>בתחילת טקס השינה: ״הולכים לישון״.</td></tr>
-<tr><td><b>החלפת חיתול</b></td><td>שתי נקישות קלות בידיים על צדי המותניים של המבוגר, כמו סימון החיתול.</td><td>לפני שמתחילים את ההחלפה: ״מחליפים חיתול״.</td></tr>
-<tr><td><b>סיימתי / סיימנו</b></td><td>שתי כפות ידיים פתוחות מול הגוף, מסובבים אותן החוצה.</td><td>בסיום הבקבוק או הפעילות: ״סיימנו״.</td></tr>
-<tr><td><b>עוד</b></td><td>מצמידים את קצות האצבעות של שתי הידיים אלה לאלה.</td><td>כשממשיכים שיר או משחק: ״עוד?״.</td></tr>
-</tbody></table></div><p class="fine">אלה מחוות לתקשורת משפחתית בהשראת סימני תינוקות, ולא מילון רשמי של שפת הסימנים הישראלית. בוחרים גרסה אחת לכל מילה ומשתמשים בה בעקביות.</p><div class="routine"><div><b>איך מתרגלים?</b><p>אומרים את המילה בקול, מראים את הסימן ואז מבצעים את הפעולה. חוזרים בהקשר הטבעי בכל יום. אין צורך להזיז את הידיים שלה כדי ללמד אותה.</p></div><div><b>בהמשך אפשר להוסיף</b><p>״על הידיים״, ״עזרה״, ״אמא״, ״אבא״ ו״חלב״ (אם רוצים סימן נפרד מאוכל). בשלב הראשון מספיקים חמשת הסימנים שבטבלה.</p></div></div><p class="fine">הסימנים הם תוספת לדיבור ולמענה על איתותים. לא מחכים לסימן כדי להאכיל, להחליף או לעזור לתינוקת.</p></div></details>
-<details id="guide-milestones" class="guide-details"><summary>ח. מה לתרגל עכשיו ומה יגיע בהמשך?</summary><div class="guide-content"><p class="lede">אבני דרך הן כיוון להתפתחות, לא רשימת משימות שצריך להשלים. אין צורך לתרגל ישיבה או עמידה בשלב הזה.</p><div class="age-grid"><div><h3>סביב גיל 3–4 חודשים</h3><p>מבט בעקבות פנים וצעצועים, תגובה בקולות וחיוכים, ידיים במרכז ולפה, ניסיונות אחיזה, והרמת ראש ובית חזה בזמן בטן.</p></div><div><h3>בהמשך, עד גיל 6 חודשים</h3><p>הושטת יד מדויקת יותר, חקירת חפצים בפה, צחוק ומשחקי קול, ניסיונות גלגול והעברת משקל, ובהמשך גם העברת חפצים בין הידיים.</p></div></div><p class="fine">הסתכלו על ההתקדמות לאורך זמן. יכולת חדשה עשויה להופיע בהדרגה, ואין לנסות להכריח אותה. אם יש פער מתמשך בשימוש בצדדים או אובדן יכולת שכבר נרכשה, פנו לרופא הילדים.</p></div></details>
-<details id="guide-routine" class="guide-details"><summary>ט. שילוב בשגרת היום</summary><div class="guide-content"><div class="routine"><div><b>בהחלפת חיתול</b><p>מתחילים בקשר עין במרכז, ואז מדברים מצד שמאל. תמיד משגיחים היטב על משטח ההחתלה.</p></div><div><b>בזמן משחק</b><p>מציבים צעצועים במרכז ומעט לשמאל. מחליפים צדדים מדי פעם, ובוחרים תנוחות מגוונות.</p></div><div><b>בהאכלה ובהחזקה</b><p>מגוונים את היד המחזיקה והכיוון שבו התינוקת רואה פנים. מרימים ומשכיבים דרך הצד, תוך תמיכה מתאימה. בהאכלה שומרים על מנח נוח.</p></div><div><b>לפני השינה</b><p>בזמן ערות אפשר לגשת מהצד הפחות מועדף. לשינה משכיבים על הגב בלבד, על משטח שטוח וקשיח, בעריסה ריקה מחפצים רופפים.</p></div></div></div></details>
-<details id="guide-daily-plan" class="guide-details"><summary>י. דוגמה לשגרת משחק יומית</summary><div class="guide-content"><p>אין צורך לבצע את כל הפעילויות ביום אחד. בחרו כמה פעילויות קצרות בכל יום, לפי הערנות וההנאה של התינוקת, ושמרו גם זמן לתנועה חופשית ולמנוחה.</p><div class="daily-table"><div><b>חלון ערות ראשון</b><span>משחק מבט לשני הצדדים, מפגש ידיים וזמן בטן קצר.</span></div><div><b>חלון ערות נוסף</b><span>רעשן או צעצוע אחיזה, תנועה חופשית ושיחה בתורות.</span></div><div><b>בהמשך היום</b><span>ספר אחר בכל יום, שיר או משחק מוזיקלי קצר, משחק מרקמים או טיול. עוד הזדמנות למבט שמאלה ולזמן בטן כשהיא רגועה.</span></div><div><b>בכל שגרה</b><span>דיבור בזמן החלפה והלבשה, סימנים קבועים בהאכלה, בהחלפה ובשינה, תגובה לקולות וגיוון מנחי החזקה.</span></div></div><p class="fine">זו דוגמה גמישה, לא לוח זמנים מחייב ולא מכסת תרגול. כשהתינוקת מראה סימני עייפות, רעב או חוסר עניין, עוברים למענה לצורך שלה.</p></div></details>
-    </section>
-    <footer><span>לגדול דרך משחק <span aria-hidden="true">✦</span> זמן קטן, קשר גדול</span><span>הבחירות והמועדפים נשמרים רק בדפדפן הזה.</span></footer>
+    <footer><span>הפעילויות המוצמדות נשמרות במכשיר הזה.</span><span id="offline-status" role="status" hidden></span></footer>
   </main>
   <dialog id="activity-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-top"><span id="dialog-category" class="soft-badge"></span><button id="close-dialog" class="icon-button" type="button" aria-label="סגירת הפעילות" autofocus>×</button></div>
+    <div class="dialog-top"><span id="dialog-category" class="category-label"></span><div class="dialog-tools"><div id="dialog-pin"></div><button id="close-dialog" class="icon-button" type="button" aria-label="סגירת הפעילות" autofocus>×</button></div></div>
     <h2 id="dialog-title"></h2><p id="dialog-goal" class="muted"></p>
-    <div id="dialog-daily-note" class="daily-guidance" hidden></div>
-    <p id="dialog-side-note" class="context-note" hidden>ההנחיות כאן מדגימות העדפת מבט לימין; בהעדפה לשמאל מחליפים כיוונים. ממשיכים לשחק לשני הצדדים, בלי להחזיק או לסובב את הראש בכוח. בהעדפה קבועה או בהגבלה בתנועה פונים להדרכה מקצועית.</p>
+    <p id="dialog-side-note" class="context-note" hidden>ההנחיות מדגימות העדפת מבט לימין; בהעדפה לשמאל מחליפים כיוונים. משחקים גם לצד השני, בלי להחזיק או לסובב את הראש בכוח. בהעדפה קבועה או בהגבלה בתנועה פונים להדרכה מקצועית.</p>
     <p id="dialog-readiness" class="context-note" hidden>לפי היכולת שמופיעה מעצמה. אין צורך להגיע לתנועה או להשלים אותה עבור התינוקת.</p>
-    <h3 class="dialog-subtitle">איך משחקים?</h3><ol id="dialog-steps"></ol><div id="dialog-links" class="dialog-links"></div>
-    <p class="dialog-tip">נשארים קרובים וקשובים. מפסיקים כשהיא עייפה או לא מעוניינת.</p>
+    <h3 class="dialog-subtitle">איך משחקים?</h3><ol id="dialog-steps"></ol>
+    <div id="dialog-links" class="dialog-links"></div>
+    <p class="dialog-tip">בזמן ערות ובהשגחה צמודה. עוצרים כשיש עייפות, רעב או חוסר עניין. הנחיות אישיות מאיש מקצוע קודמות להצעות שבאתר.</p>
     <div id="dialog-actions" class="dialog-actions"></div>
   </dialog>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <dialog id="install-dialog" aria-labelledby="install-title">
-    <div class="dialog-top"><span class="soft-badge">Alma בטלפון שלכם</span><button id="close-install" class="icon-button" type="button" aria-label="סגירת הוראות ההתקנה" autofocus>×</button></div>
+    <div class="dialog-top"><span class="category-label">Alma בטלפון שלכם</span><button id="close-install" class="icon-button" type="button" aria-label="סגירת הוראות ההתקנה" autofocus>×</button></div>
     <h2 id="install-title">רגע של משחק, בלחיצה</h2>
-    <p class="muted">הוסיפו למסך הבית כדי לפתוח כמו אפליקציה. אחרי הטעינה הראשונה אפשר להשתמש בפעילויות גם בלי אינטרנט. ההתקדמות נשמרת במכשיר הזה.</p>
+    <p class="muted">הוסיפו למסך הבית כדי לפתוח כמו אפליקציה. אחרי הטעינה הראשונה אפשר לדפדף ולהצמיד פעילויות גם בלי אינטרנט.</p>
     <h3 class="dialog-subtitle">באייפון</h3>
     <ol class="install-steps"><li>פתחו את האתר ב־Safari ולחצו על שיתוף.</li><li>בחרו ״הוסף למסך הבית״. אם מופיעה האפשרות ״פתח כיישום אינטרנט״, הפעילו אותה.</li><li>לחצו ״הוסף״ ופתחו את Alma ממסך הבית.</li></ol>
     <h3 class="dialog-subtitle">באנדרואיד</h3>
     <ol class="install-steps"><li>פתחו את האתר ב־Chrome.</li><li>בתפריט ⋮ בחרו ״התקנת אפליקציה״ או ״הוספה למסך הבית״ ואשרו.</li></ol>
-    <p class="fine">התקינו ופתחו פעם אחת כשיש חיבור לאינטרנט. קישורי המקורות והסרטונים דורשים אינטרנט.</p>
+    <p class="fine">פתחו פעם אחת כשיש חיבור לאינטרנט. קישורי המקורות והסרטונים דורשים אינטרנט. הפעילויות המוצמדות נשמרות במכשיר הזה.</p>
   </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
